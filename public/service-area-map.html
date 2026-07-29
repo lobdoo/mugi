@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mugi's Hardwood Floors — Service Area</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;background:#f7f6f2;font-family:Archivo,Helvetica,sans-serif}
+  #map{position:absolute;inset:0}
+  .leaflet-container{background:#e9e7e0}
+  .city-label{background:none;border:none;box-shadow:none;padding:0;font-family:Archivo,Helvetica,sans-serif;
+    font-size:12px;font-weight:600;color:#3d4030;text-shadow:0 1px 0 #fff,0 0 6px #fff,0 0 10px #fff;white-space:nowrap}
+  .city-label.primary{font-size:16px;font-weight:700;color:#22231f;letter-spacing:.02em}
+  .city-label:before{display:none}
+  .leaflet-control-attribution{font-size:10px;font-family:Archivo,Helvetica,sans-serif}
+  .hint{position:absolute;left:12px;bottom:26px;z-index:500;background:rgba(255,255,255,.92);
+    border:1px solid #ddd9cd;border-radius:999px;padding:7px 14px;font-size:11.5px;letter-spacing:.06em;
+    text-transform:uppercase;color:#5a5c4d;font-weight:600}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="hint" id="hint">Drag to explore · click map to zoom</div>
+<script>
+  var map = L.map('map', { scrollWheelZoom: false, zoomControl: true, attributionControl: true })
+    .setView([37.825, -122.245], 11);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors', maxZoom: 18
+  }).addTo(map);
+
+  var area = [
+    [37.970,-122.372],[37.983,-122.303],[37.925,-122.258],[37.890,-122.208],
+    [37.840,-122.172],[37.790,-122.128],[37.700,-122.118],[37.688,-122.176],
+    [37.730,-122.240],[37.755,-122.302],[37.790,-122.332],[37.852,-122.336],
+    [37.912,-122.343]
+  ];
+  L.polygon(area, {
+    color:'#6e7645', weight:2, opacity:.9, fillColor:'#8b9358', fillOpacity:.22,
+    dashArray:'1', smoothFactor:1
+  }).addTo(map);
+
+  var cities = [
+    ['Berkeley',37.8715,-122.2730,1],['Oakland',37.8044,-122.2712,1],
+    ['Albany',37.8869,-122.2977,0],['El Cerrito',37.9161,-122.3108,0],
+    ['Richmond',37.9358,-122.3477,0],['Emeryville',37.8313,-122.2852,0],
+    ['Piedmont',37.8244,-122.2316,0],['Alameda',37.7652,-122.2416,0],
+    ['San Leandro',37.7249,-122.1561,0]
+  ];
+  cities.forEach(function(c){
+    L.circleMarker([c[1],c[2]], {
+      radius: c[3] ? 6 : 4, color:'#fff', weight:2,
+      fillColor: c[3] ? '#4d5333' : '#8b9358', fillOpacity:1
+    }).addTo(map)
+      .bindTooltip(c[0], {
+        permanent:true, direction:'right', offset:[8,0],
+        className:'city-label' + (c[3] ? ' primary' : '')
+      });
+  });
+
+  map.on('click', function(){ map.scrollWheelZoom.enable(); var h=document.getElementById('hint'); if(h) h.style.display='none'; });
+</script>
+</body>
+</html>
